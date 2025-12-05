@@ -8,8 +8,8 @@ const PROJECTS = [
         status: "Completado",
         date: "02-12-2025",
         category: "Práctica 1",
-        pageUrl: `${BASE_URL}Tecnologia_Web_I_Portal_Tareas/`,
-        repoUrl: `${REPO_URL}Tecnologia_Web_I_Portal_Tareas`
+        pageUrl: `${BASE_URL}Repositorio_2/`,
+        repoUrl: `${REPO_URL}Repositorio_2`
     },
     {
         id: 2,
@@ -17,8 +17,8 @@ const PROJECTS = [
         status: "Completado",
         date: "03-12-2025",
         category: "Práctica en Clase",
-        pageUrl: `${BASE_URL}Tecnologia_Web_I_Portal_Tareas/Pracica_css/practica_css.html`,
-        repoUrl: `${REPO_URL}Tecnologia_Web_I_Portal_Tareas/tree/main/Pracica_css`
+        pageUrl: `${BASE_URL}Repositorio_2/Pracica_css/practica_css.html`,
+        repoUrl: `${REPO_URL}Repositorio_2/tree/main/Pracica_css`
     },
     {
         id: 3,
@@ -42,12 +42,10 @@ const PROJECTS = [
         id: 5,
         title: "Avance del Proyecto I",
         status: "Completado",
-        date: "05-12-2025",
+        date: "04-12-2025",
         category: "Documentación",
-        pageUrl: `${BASE_URL}`,
-        repoUrl: `${REPO_URL}`,
-        pdfUrl: `${BASE_URL}docs/Avance_Proyecto_I.pdf`,
-        docxUrl: `${BASE_URL}docs/Avance_Proyecto_I.docx`
+        pdfUrl: `${BASE_URL}documentos/Avance_del_Proyecto.pdf`,
+        docxUrl: `${BASE_URL}documentos/Avance_del_Proyecto.docx`
     },
 ];
 
@@ -109,11 +107,11 @@ function initializeProjects() {
             let docButtonsHTML = '';
             if (p.pdfUrl || p.docxUrl) {
                 docButtonsHTML += `
-                    <div class="mt-4 pt-4 border-t border-bg-medium/50">
-                        <p class="text-sm font-semibold text-text-light mb-2">Documentos:</p>
+                    <div class="border-bg-medium/50">
+                        <p class="text-sm font-semibold text-text-light">Documentos:</p>
                         <div class="flex space-x-3">
                 `;
-
+                
                 if (p.pdfUrl) {
                     docButtonsHTML += `
                         <a href="${p.pdfUrl}" download
@@ -135,13 +133,28 @@ function initializeProjects() {
                         </a>
                     `;
                 }
-
+                
                 docButtonsHTML += `
                         </div>
                     </div>
                 `;
             }
 
+            let actionButtonsHTML = '';
+            if (p.pageUrl || p.repoUrl) {
+                actionButtonsHTML = `
+                    <div class="flex justify-between space-x-3">
+                        <a href="${p.pageUrl}" target="_blank"
+                            class="action-button flex-1 text-sm text-center !py-2 !px-3">
+                            <span class="hidden sm:inline">Ver </span>Página Web
+                        </a>
+                        <a href="${p.repoUrl}" target="_blank"
+                            class="action-button flex-1 text-sm text-center !py-2 !px-3 !bg-transparent !text-primary border border-primary hover:!bg-primary/20">
+                            <span class="hidden sm:inline">Ver </span>Repositorio
+                        </a>
+                    </div>
+                `;
+            }
 
             return `
                 <div class="futuristic-card p-6 rounded-xl fade-in-up" data-delay="${1.0 + (i * 0.1)}">
@@ -154,16 +167,7 @@ function initializeProjects() {
                     </p>
                     <p class="text-sm mt-1 mb-6 text-text-light/50">Fecha Límite: ${p.date}</p>
                     
-                    <div class="flex justify-between space-x-3">
-                        <a href="${p.pageUrl}" target="_blank"
-                            class="action-button flex-1 text-sm text-center !py-2 !px-3">
-                            <span class="hidden sm:inline">Ver </span>Página Web
-                        </a>
-                        <a href="${p.repoUrl}" target="_blank"
-                            class="action-button flex-1 text-sm text-center !py-2 !px-3 !bg-transparent !text-primary border border-primary hover:!bg-primary/20">
-                            <span class="hidden sm:inline">Ver </span>Repositorio
-                        </a>
-                    </div>
+                    ${actionButtonsHTML}
                     
                     ${docButtonsHTML}
                 </div>
