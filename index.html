@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Turismo con Video de Fondo y Header Dinámico</title>
-    <!-- Carga de Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Configuración de Tailwind para usar un font moderno -->
     <script>
         tailwind.config = {
             theme: {
@@ -32,7 +30,6 @@
         .video-container {
             position: relative;
             height: 100vh;
-            /* Ocupa la altura completa del viewport */
             width: 100%;
             overflow: hidden;
         }
@@ -46,14 +43,14 @@
             width: auto;
             height: auto;
             z-index: 1;
-            /* Detrás de la capa de sombra */
             transform: translate(-50%, -50%);
-            /* Asegura que el video cubra todo el espacio sin distorsionarse */
             object-fit: cover;
+            /* CRUCIAL: Añadimos la transición de opacidad y la opacidad inicial 0 */
+            transition: opacity 0.5s ease-in-out;
+            opacity: 0;
         }
 
         /* Capa de Sombra Semitransparente (Overlay) */
-        /* Esto mejora el contraste y la legibilidad del texto/logo blanco */
         .video-container::after {
             content: "";
             position: absolute;
@@ -62,48 +59,34 @@
             width: 100%;
             height: 100%;
             background: rgba(0, 0, 0, 0.4);
-            /* Sombra oscura para mejor contraste */
             z-index: 2;
-            /* Sobre el video, debajo del contenido y header */
         }
 
         /* -------------------------------------- */
         /* CSS ESPECÍFICO PARA EL HEADER DINÁMICO */
         /* -------------------------------------- */
         .header-dynamic {
-            /* Transición para suavizar el cambio de color de fondo */
             transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-            /* La opacidad inicial se maneja con clases de Tailwind (.bg-opacity-0) y JS */
             z-index: 100;
-            /* Asegura que el header esté siempre arriba */
         }
     </style>
 </head>
 
 <body class="font-sans">
 
-    <!-- 
-        HEADER DINÁMICO (Sticky Navbar)
-        Clave: 'fixed top-0 w-full'
-        El fondo inicial (transparente) y el cambio de logo se manejan con JavaScript.
-    -->
     <header id="main-header" class="header-dynamic fixed top-0 w-full bg-white bg-opacity-0 shadow-none">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-300">
             <div class="flex justify-between items-center h-20">
 
-                <!-- Logo Contenedor (Cambio de Logo por JS) -->
-                <div class="flex-shrink-0">
-                    <!-- Logo Inicial (Blanco) - Visible sobre el video transparente -->
-                    <img id="logo-white" class="h-10 transition-opacity duration-300"
-                        src="imagenes/logo_blanco.png"
-                        alt="Logo de Turismo Blanco">
+                <div class="flex-shrink-0 relative h-10 w-40">
 
-                    <!-- Logo Final (Negro/Color) - Visible sobre el header blanco -->
-                    <img id="logo-color" class="h-10 opacity-0 absolute transition-opacity duration-300"
-                        src="imagenes/logo.png" alt="Logo de Turismo Color">
+                    <img id="logo-white" class="h-10 absolute top-0 left-0 transition-opacity duration-300"
+                        src="imagenes/logo_blanco.webp" alt="Logo de Turismo Blanco">
+
+                    <img id="logo-color" class="h-10 opacity-0 absolute top-0 left-0 transition-opacity duration-300"
+                        src="imagenes/logo.webp" alt="Logo de Turismo Color">
                 </div>
 
-                <!-- Menú de Navegación -->
                 <nav class="hidden md:flex space-x-8">
                     <a href="#inicio"
                         class="nav-link text-white hover:text-brand-blue transition duration-300 font-medium">Inicio</a>
@@ -115,7 +98,6 @@
                         class="nav-link text-white hover:text-brand-blue transition duration-300 font-medium">Contacto</a>
                 </nav>
 
-                <!-- Botón de Llamada a la Acción (CTA) -->
                 <div class="hidden md:block">
                     <a href="#reservar"
                         class="nav-link transition duration-300 px-4 py-2 rounded-lg border border-white text-white hover:bg-white hover:text-brand-blue font-semibold">
@@ -127,19 +109,12 @@
         </div>
     </header>
 
-    <!-- --------------------------------- -->
-    <!-- SECCIÓN DE VIDEO DE FONDO (HERO) -->
-    <!-- --------------------------------- -->
     <section id="inicio" class="video-container">
-        <!-- Video de Fondo (Placeholder de Pexels - Un paisaje de montaña) -->
-        <video autoplay loop muted playsinline class="video-background"
+        <video id="video-background-player" autoplay muted playsinline class="video-background"
             poster="https://placehold.co/1920x1080/000000/ffffff?text=Loading+Video+Poster">
-            <!-- Nota: Debes reemplazar esta URL con tu video optimizado -->
-            <source src="video/video1.mp4" type="video/mp4">
             Tu navegador no soporta la etiqueta de video.
         </video>
 
-        <!-- Contenido Central sobre el Video (Z-index alto) -->
         <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center p-4">
             <h1
                 class="text-6xl md:text-8xl font-extrabold text-white mb-4 leading-tight drop-shadow-lg animate-fadeInUp">
@@ -156,16 +131,11 @@
         </div>
     </section>
 
-    <!-- --------------------------------- -->
-    <!-- CONTENIDO POSTERIOR AL VIDEO      -->
-    <!-- --------------------------------- -->
     <main class="bg-gray-50 min-h-screen">
         <section id="destinos" class="max-w-7xl mx-auto py-20 px-4 sm:px-6 lg:px-8">
             <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center">Nuestros Destinos Principales</h2>
 
-            <!-- Grid de Destinos (ejemplo) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Tarjeta 1 -->
                 <div
                     class="bg-white rounded-xl shadow-xl overflow-hidden transform transition duration-500 hover:scale-[1.02]">
                     <img src="https://placehold.co/600x400/008080/ffffff?text=Montañas+Suizas" alt="Montañas Suizas"
@@ -176,7 +146,6 @@
                             Senderismo y esquí de clase mundial.</p>
                     </div>
                 </div>
-                <!-- Tarjeta 2 -->
                 <div
                     class="bg-white rounded-xl shadow-xl overflow-hidden transform transition duration-500 hover:scale-[1.02]">
                     <img src="https://placehold.co/600x400/e6b800/000000?text=Playas+Tailandesas"
@@ -187,7 +156,6 @@
                             en el sudeste asiático.</p>
                     </div>
                 </div>
-                <!-- Tarjeta 3 -->
                 <div
                     class="bg-white rounded-xl shadow-xl overflow-hidden transform transition duration-500 hover:scale-[1.02]">
                     <img src="https://placehold.co/600x400/800080/ffffff?text=Desierto+Marroquí" alt="Desierto Marroquí"
@@ -210,70 +178,113 @@
         </section>
     </main>
 
-    <!-- --------------------------------- -->
-    <!-- SCRIPT PARA EL HEADER DINÁMICO    -->
-    <!-- --------------------------------- -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const header = document.getElementById('main-header');
             const navLinks = document.querySelectorAll('.nav-link');
             const whiteLogo = document.getElementById('logo-white');
             const colorLogo = document.getElementById('logo-color');
-            const scrollThreshold = 100; // Distancia en píxeles para que cambie el header
+            const scrollThreshold = 100;
 
+            // --- FUNCIÓN DE HEADER DINÁMICO ---
             const updateHeader = () => {
+                // ... (lógica del header sin cambios) ...
                 const isScrolled = window.scrollY > scrollThreshold;
 
                 if (isScrolled) {
-                    // --- ESTADO SCROLLEADO (Fondo Blanco) ---
-
-                    // 1. Fondo: Blanco Sólido y Sombra
                     header.classList.remove('bg-opacity-0', 'shadow-none');
                     header.classList.add('bg-white', 'shadow-md');
-
-                    // 2. Enlaces: Color Primario (Negro/Azul)
                     navLinks.forEach(link => {
                         link.classList.remove('text-white', 'border-white', 'hover:bg-white', 'hover:text-brand-blue');
                         link.classList.add('text-gray-700', 'border-brand-blue', 'hover:bg-brand-blue', 'hover:text-white');
                     });
-
-                    // 3. Logo: Muestra el logo de color, oculta el blanco
                     whiteLogo.classList.add('opacity-0');
                     colorLogo.classList.remove('opacity-0');
-                    colorLogo.style.position = 'relative'; // Ponerlo en flujo normal
-                    whiteLogo.style.position = 'absolute'; // Moverlo fuera del flujo
-
                 } else {
-                    // --- ESTADO INICIAL (Fondo Transparente) ---
-
-                    // 1. Fondo: Transparente
                     header.classList.add('bg-opacity-0', 'shadow-none');
                     header.classList.remove('bg-white', 'shadow-md');
-
-                    // 2. Enlaces: Blanco
                     navLinks.forEach(link => {
                         link.classList.remove('text-gray-700', 'border-brand-blue', 'hover:bg-brand-blue', 'hover:text-white');
                         link.classList.add('text-white', 'border-white', 'hover:bg-white', 'hover:text-brand-blue');
                     });
-
-                    // 3. Logo: Muestra el logo blanco, oculta el de color
                     whiteLogo.classList.remove('opacity-0');
                     colorLogo.classList.add('opacity-0');
-                    whiteLogo.style.position = 'relative';
-                    colorLogo.style.position = 'absolute';
                 }
-
-                // Ajuste de posición del logo de color para que se superponga correctamente
-                // Se asegura que el logo de color aparezca en la misma posición que el blanco.
-                colorLogo.style.left = whiteLogo.offsetLeft + 'px';
-                colorLogo.style.top = whiteLogo.offsetTop + 'px';
-
             };
 
-            // Ejecuta al cargar la página y con cada scroll
             window.addEventListener('scroll', updateHeader);
-            window.addEventListener('resize', updateHeader); // Ajusta la posición del logo al redimensionar
-            updateHeader(); // Ejecuta al inicio para establecer el estado inicial
+            updateHeader();
+
+
+            // --- FUNCIÓN DE PLAYLIST DE VIDEOS CON TRANSICIÓN SUAVE ---
+            const videoPlayer = document.getElementById('video-background-player');
+
+            const videoPlaylist = [
+                'video/video1',
+                'video/video2',
+            ];
+            let currentVideoIndex = 0;
+            const fadeDuration = 500; // 500ms (Debe coincidir o ser similar a la transición en CSS)
+
+            const playNextVideo = () => {
+                // 1. Ocultar el video actual (Fundido de salida)
+                videoPlayer.style.opacity = '0';
+
+                // Esperamos la duración del fundido de salida antes de cambiar la fuente
+                setTimeout(() => {
+
+                    // 2. Limpiar y calcular el siguiente video
+                    videoPlayer.innerHTML = '';
+                    currentVideoIndex = (currentVideoIndex + 1) % videoPlaylist.length;
+                    const baseFileName = videoPlaylist[currentVideoIndex];
+
+                    // 3. Inyectar las nuevas fuentes
+                    const sourceWebm = document.createElement('source');
+                    sourceWebm.src = baseFileName + '.webm';
+                    sourceWebm.type = 'video/webm';
+                    videoPlayer.appendChild(sourceWebm);
+
+                    const sourceMp4 = document.createElement('source');
+                    sourceMp4.src = baseFileName + '.mp4';
+                    sourceMp4.type = 'video/mp4';
+                    videoPlayer.appendChild(sourceMp4);
+
+                    // 4. Cargar y Reproducir
+                    videoPlayer.load();
+
+                    // El evento 'loadeddata' asegura que el video tiene datos para reproducir.
+                    // Esto previene un flash negro si el video no carga rápido.
+                    videoPlayer.addEventListener('loadeddata', function handler() {
+                        videoPlayer.play().catch(error => {
+                            console.error('Error al reproducir el video:', error);
+                        });
+
+                        // 5. Mostrar el nuevo video (Fundido de entrada)
+                        videoPlayer.style.opacity = '1';
+
+                        // Limpiamos el listener para que no se ejecute múltiples veces
+                        videoPlayer.removeEventListener('loadeddata', handler);
+                    });
+
+                    // Si el video ya está cargado (caché), lo mostramos inmediatamente
+                    if (videoPlayer.readyState >= 2) { // READY_STATE_ENOUGH_DATA
+                        videoPlayer.play().catch(error => { /* handle error */ });
+                        videoPlayer.style.opacity = '1';
+                    }
+
+                }, fadeDuration); // El tiempo que dura el fundido (500ms)
+            };
+
+            // Evento CRÍTICO: Se dispara cuando el video termina (sin 'loop')
+            videoPlayer.addEventListener('ended', playNextVideo);
+
+            // Inicialización: Cargamos el primer video de inmediato y lo hacemos visible
+            currentVideoIndex = -1;
+
+            // Reemplazamos la llamada directa para que el primer video aparezca suavemente:
+            videoPlayer.style.opacity = '0'; // Aseguramos que esté oculto
+            playNextVideo(); // Carga el primer video
+
         });
     </script>
 
